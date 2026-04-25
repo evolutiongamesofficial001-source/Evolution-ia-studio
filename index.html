@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVOLUTION IA STUDIO</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+:root{
+  --bg: #0a0a0a;
+  --text: #fff;
+  --purple: #4a00b3;
+  --purple-light: #8b5cf6;
+  --green: #00ff9d;
+  --glass: rgba(20, 20, 35, 0.65);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* FUNDO - REDE NEURAL SIMPLES */
+canvas{
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  opacity: 0.75;
+}
+
+/* HEADER */
+header{
+  position: fixed;
+  width: 100%;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  background: rgba(10,10,10,0.6);
+  z-index: 999;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.logo{
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.logo span{color: var(--purple-light)}
+
+/* HERO */
+.hero{
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+}
+
+.hero h1{
+  font-size: 3.2rem;
+  background: linear-gradient(90deg, var(--green), #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+}
+
+.hero p{
+  font-size: 1.25rem;
+  opacity: 0.85;
+  max-width: 600px;
+}
+
+/* BOTÃO */
+.btn{
+  padding: 16px 48px;
+  border-radius: 50px;
+  background: linear-gradient(90deg, var(--purple), var(--purple-light));
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s;
+}
+
+.btn:hover{
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+}
+
+/* SECTION */
+.section{
+  padding: 140px 20px 100px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* GLASSMORPHISM */
+.ia-card{
+  background: var(--glass);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 24px;
+  padding: 32px 28px;
+  backdrop-filter: blur(20px);
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.ia-card:hover{
+  transform: translateY(-12px);
+  border-color: rgba(139, 92, 246, 0.5);
+  box-shadow: 0 20px 40px rgba(74, 0, 179, 0.3);
+}
+
+h2{
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 60px;
+  background: linear-gradient(90deg, #c4b5fd, #e0d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* GRID */
+.ias-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+
+/* BOTÃO DOWNLOAD */
+.download-btn{
+  margin-top: 24px;
+  width: 100%;
+  padding: 15px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, var(--green), #00cc7a);
+  color: #000;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: 0.3s;
+}
+
+.download-btn:hover{
+  opacity: 0.9;
+  transform: scale(1.03);
+}
+
+.coming-soon{
+  margin-top: 24px;
+  padding: 15px;
+  text-align: center;
+  background: rgba(0,0,0,0.4);
+  border-radius: 16px;
+  color: #a5b4fc;
+  font-weight: 600;
+  border: 1px dashed rgba(139, 92, 246, 0.4);
+}
+
+/* SCROLL FADE */
+.fade{
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+.fade.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+  <div class="logo">EVOLUTION <span>IA</span></div>
+</header>
+
+<section class="hero">
+  <h1>EVOLUTION IA STUDIO</h1>
+  <p>Inteligencias artificial brasileira,na palma da mão</p>
+  <a href="#ias" class="btn">Explorar agora <i class="fas fa-arrow-down"></i></a>
+</section>
+
+<section class="section fade" id="ias">
+  <h2>Nossas IAs</h2>
+
+  <div class="ias-grid">
+
+    <!-- S.A.R IA -->
+    <div class="ia-card">
+      <h3>🤖 S.A.R IA</h3>
+      <p>Assistente completo com inteligência avançada e conversas naturais.e aprendizado rapido</p>
+      
+      <a href="sar-ia.apk" download="SAR_IA_Evolution.apk" class="download-btn">
+        <i class="fas fa-download"></i>
+        Baixar APK
+      </a>
+    </div>
+
+    <!-- Neuro IA - Em breve -->
+    <div class="ia-card">
+      <h3>🧠 Neuro IA</h3>
+      <p>IA para estudo com recursos completos</p>
+      
+      <div class="coming-soon">
+        <i class="fas fa-clock"></i> Em breve
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+// Fundo - Rede Neural Simples (mantido igual)
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let particles = [];
+const particleCount = 80;
+const connectionDistance = 130;
+
+class Particle {
+  constructor() { this.reset(); }
+  
+  reset() {
+    this.x = Math.random() * width;
+    this.y = Math.random() * height;
+    this.vx = (Math.random() - 0.5) * 0.8;
+    this.vy = (Math.random() - 0.5) * 0.8;
+    this.radius = Math.random() * 1.8 + 0.8;
+  }
+  
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    if (this.x < 0 || this.x > width) this.vx *= -1;
+    if (this.y < 0 || this.y > height) this.vy *= -1;
+  }
+  
+  draw() {
+    ctx.fillStyle = "#9f7aea";
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function resizeCanvas() {
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width;
+  canvas.height = height;
+}
+
+function initParticles() {
+  particles = [];
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
+}
+
+function drawConnections() {
+  ctx.lineWidth = 0.8;
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < connectionDistance) {
+        const opacity = (1 - dist / connectionDistance) * 0.35;
+        ctx.strokeStyle = `rgba(139, 92, 246, ${opacity})`;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animate() {
+  ctx.fillStyle = "rgba(10, 10, 20, 0.12)";
+  ctx.fillRect(0, 0, width, height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawConnections();
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize", () => {
+  resizeCanvas();
+  initParticles();
+});
+
+resizeCanvas();
+initParticles();
+animate();
+
+// Animação de fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add("show");
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll(".fade").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
